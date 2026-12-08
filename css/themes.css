@@ -1,0 +1,148 @@
+/* ==========================================================================
+   ChessMaster — Theme Variables (8 Distinct Luxury & Gaming Themes)
+   ========================================================================== */
+
+:root,
+[data-theme="midnight-gold"] {
+  --theme-name: "Midnight Gold";
+  --board-light: #e7dfc8;
+  --board-dark: #223054;
+  --board-border: rgba(245, 158, 11, 0.55);
+  --board-glow: rgba(245, 158, 11, 0.24);
+  --board-coord-light: #223054;
+  --board-coord-dark: #d9c89e;
+  --sq-selected: rgba(251, 191, 36, 0.58);
+  --sq-last-move: rgba(245, 158, 11, 0.34);
+  --sq-legal-dot: rgba(251, 191, 36, 0.72);
+  --sq-legal-ring: rgba(251, 191, 36, 0.85);
+  --sq-check: radial-gradient(circle, rgba(244, 63, 94, 0.92) 0%, rgba(225, 29, 72, 0.52) 62%, transparent 78%);
+  --accent-primary: #f59e0b;
+  --accent-secondary: #7c3aed;
+  --accent-glow: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="emerald-forest"] {
+  --theme-name: "Emerald Forest";
+  --board-light: #e2efe4;
+  --board-dark: #1d5c46;
+  --board-border: rgba(16, 185, 129, 0.6);
+  --board-glow: rgba(16, 185, 129, 0.25);
+  --board-coord-light: #164836;
+  --board-coord-dark: #b6ebd3;
+  --sq-selected: rgba(52, 211, 153, 0.58);
+  --sq-last-move: rgba(16, 185, 129, 0.36);
+  --sq-legal-dot: rgba(16, 185, 129, 0.78);
+  --sq-legal-ring: rgba(52, 211, 153, 0.88);
+  --sq-check: radial-gradient(circle, rgba(251, 113, 133, 0.95) 0%, rgba(225, 29, 72, 0.55) 62%, transparent 78%);
+  --accent-primary: #10b981;
+  --accent-secondary: #06b6d4;
+  --accent-glow: rgba(16, 185, 129, 0.36);
+}
+
+[data-theme="ocean-breeze"] {
+  --theme-name: "Ocean Breeze";
+  --board-light: #daf1f8;
+  --board-dark: #145074;
+  --board-border: rgba(34, 211, 238, 0.62);
+  --board-glow: rgba(6, 182, 212, 0.28);
+  --board-coord-light: #10405e;
+  --board-coord-dark: #a5e7f5;
+  --sq-selected: rgba(34, 211, 238, 0.58);
+  --sq-last-move: rgba(56, 189, 248, 0.35);
+  --sq-legal-dot: rgba(34, 211, 238, 0.8);
+  --sq-legal-ring: rgba(34, 211, 238, 0.92);
+  --sq-check: radial-gradient(circle, rgba(244, 63, 94, 0.95) 0%, rgba(190, 18, 60, 0.52) 62%, transparent 78%);
+  --accent-primary: #06b6d4;
+  --accent-secondary: #3b82f6;
+  --accent-glow: rgba(6, 182, 212, 0.38);
+}
+
+[data-theme="royal-purple"] {
+  --theme-name: "Royal Purple";
+  --board-light: #ebe3ff;
+  --board-dark: #4c2889;
+  --board-border: rgba(167, 139, 250, 0.65);
+  --board-glow: rgba(139, 92, 246, 0.32);
+  --board-coord-light: #3b1c6e;
+  --board-coord-dark: #d8c6ff;
+  --sq-selected: rgba(196, 181, 253, 0.65);
+  --sq-last-move: rgba(168, 85, 247, 0.38);
+  --sq-legal-dot: rgba(167, 139, 250, 0.85);
+  --sq-legal-ring: rgba(216, 180, 254, 0.95);
+  --sq-check: radial-gradient(circle, rgba(251, 113, 133, 0.95) 0%, rgba(225, 29, 72, 0.55) 62%, transparent 78%);
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #ec4899;
+  --accent-glow: rgba(139, 92, 246, 0.4);
+}
+
+[data-theme="sunset-royale"] {
+  --theme-name: "Sunset Royale";
+  --board-light: #fde8dc;
+  --board-dark: #6d2859;
+  --board-border: rgba(251, 113, 133, 0.62);
+  --board-glow: rgba(249, 115, 22, 0.28);
+  --board-coord-light: #5c1f4a;
+  --board-coord-dark: #fdc7b0;
+  --sq-selected: rgba(251, 146, 60, 0.62);
+  --sq-last-move: rgba(251, 113, 133, 0.38);
+  --sq-legal-dot: rgba(251, 146, 60, 0.82);
+  --sq-legal-ring: rgba(253, 186, 116, 0.92);
+  --sq-check: radial-gradient(circle, rgba(239, 68, 68, 0.96) 0%, rgba(185, 28, 28, 0.56) 62%, transparent 78%);
+  --accent-primary: #fb7185;
+  --accent-secondary: #f97316;
+  --accent-glow: rgba(251, 113, 133, 0.38);
+}
+
+[data-theme="classic-wood"] {
+  --theme-name: "Classic Wood";
+  --board-light: #edd6b4;
+  --board-dark: #8c5332;
+  --board-border: rgba(217, 155, 82, 0.65);
+  --board-glow: rgba(180, 115, 58, 0.25);
+  --board-coord-light: #6e3d21;
+  --board-coord-dark: #f0d7b4;
+  --sq-selected: rgba(250, 204, 21, 0.55);
+  --sq-last-move: rgba(234, 179, 8, 0.34);
+  --sq-legal-dot: rgba(217, 119, 6, 0.78);
+  --sq-legal-ring: rgba(245, 158, 11, 0.9);
+  --sq-check: radial-gradient(circle, rgba(239, 68, 68, 0.92) 0%, rgba(185, 28, 28, 0.52) 62%, transparent 78%);
+  --accent-primary: #d97706;
+  --accent-secondary: #f59e0b;
+  --accent-glow: rgba(217, 119, 6, 0.35);
+}
+
+[data-theme="marble-luxe"] {
+  --theme-name: "Marble Luxe";
+  --board-light: #f3f5f8;
+  --board-dark: #5e6b7c;
+  --board-border: rgba(226, 232, 240, 0.58);
+  --board-glow: rgba(148, 163, 184, 0.24);
+  --board-coord-light: #3f4b5b;
+  --board-coord-dark: #e2e8f0;
+  --sq-selected: rgba(56, 189, 248, 0.52);
+  --sq-last-move: rgba(148, 163, 184, 0.38);
+  --sq-legal-dot: rgba(14, 165, 233, 0.78);
+  --sq-legal-ring: rgba(56, 189, 248, 0.9);
+  --sq-check: radial-gradient(circle, rgba(244, 63, 94, 0.94) 0%, rgba(225, 29, 72, 0.54) 62%, transparent 78%);
+  --accent-primary: #94a3b8;
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+}
+
+[data-theme="cyber-neon"] {
+  --theme-name: "Cyber Neon";
+  --board-light: #222949;
+  --board-dark: #0d1226;
+  --board-border: rgba(34, 211, 238, 0.78);
+  --board-glow: rgba(236, 72, 153, 0.32);
+  --board-coord-light: #67e8f9;
+  --board-coord-dark: #f472b6;
+  --sq-selected: rgba(236, 72, 153, 0.56);
+  --sq-last-move: rgba(34, 211, 238, 0.3);
+  --sq-legal-dot: rgba(34, 211, 238, 0.88);
+  --sq-legal-ring: rgba(244, 114, 182, 0.95);
+  --sq-check: radial-gradient(circle, rgba(251, 113, 133, 0.98) 0%, rgba(225, 29, 72, 0.58) 62%, transparent 78%);
+  --accent-primary: #22d3ee;
+  --accent-secondary: #ec4899;
+  --accent-glow: rgba(34, 211, 238, 0.44);
+}

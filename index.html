@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-gold">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ChessMaster — Royal Strategy Arena</title>
+  <meta name="description"
+    content="ChessMaster: A premium interactive chess gaming experience with Stockfish AI, local 2-player mode, themes, puzzles, and interactive chess school." />
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Ambient Aurora & Floating Chess Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="floating-pieces" id="floating-pieces"></div>
+  </div>
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main App Shell -->
+  <div class="app-shell" id="app-shell">
+    <!-- Desktop Sidebar Navigation Rail -->
+    <aside class="sidebar-nav" id="sidebar-nav" aria-label="Primary Navigation">
+      <div class="sidebar-brand" data-nav="home" role="button" tabindex="0" aria-label="ChessMaster Home">
+        <div class="brand-emblem" id="sidebar-logo"></div>
+        <div class="brand-text">
+          <span class="brand-title">ChessMaster</span>
+          <span class="brand-sub">Royal Arena</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-nav="home">
+          <span class="nav-icon">♔</span><span>Main Menu</span>
+        </button>
+        <button class="nav-item" data-nav="play">
+          <span class="nav-icon">⚔️</span><span>Play Game</span>
+        </button>
+        <button class="nav-item" data-nav="mode">
+          <span class="nav-icon">🎮</span><span>Game Modes</span>
+        </button>
+        <button class="nav-item" data-nav="difficulty">
+          <span class="nav-icon">🧠</span><span>Difficulty</span>
+        </button>
+        <button class="nav-item" data-nav="themes">
+          <span class="nav-icon">🎨</span><span>Theme Gallery</span>
+        </button>
+        <button class="nav-item" data-nav="leaderboard">
+          <span class="nav-icon">🏆</span><span>Leaderboard</span>
+        </button>
+        <button class="nav-item" data-nav="learn">
+          <span class="nav-icon">🎓</span><span>How to Play</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+          <span class="nav-icon">👤</span><span>Profile</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <span class="nav-icon">⚙️</span><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer glass-panel">
+        <div class="sidebar-player" data-nav="profile" role="button" tabindex="0">
+          <div class="avatar-badge small" id="sidebar-avatar">♚</div>
+          <div class="sidebar-player-meta">
+            <span class="sidebar-player-name" id="sidebar-player-name">Grandmaster</span>
+            <span class="sidebar-player-stats" id="sidebar-player-score">1200 pts • 0 streak</span>
+          </div>
+        </div>
+        <div class="sidebar-quick-toggles">
+          <button class="icon-pill-btn" id="sidebar-sound-btn" title="Toggle Sound"
+            aria-label="Toggle Sound">🔊</button>
+          <button class="icon-pill-btn" id="sidebar-music-btn" title="Toggle Music"
+            aria-label="Toggle Background Music">🎵</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Viewport Area -->
+    <div class="viewport-wrapper">
+      <!-- Top App Bar (Back Navigation + Screen Title + Quick Actions) -->
+      <header class="top-bar" id="top-bar">
+        <div class="top-bar-left">
+          <button class="back-btn hidden" id="global-back-btn" aria-label="Go Back">
+            <span class="back-arrow">←</span>
+            <span class="back-label">Back</span>
+          </button>
+          <div class="mobile-brand" id="mobile-brand">
+            <span class="mobile-brand-crown">♔</span>
+            <span class="mobile-brand-name">ChessMaster</span>
+          </div>
+          <h1 class="screen-header-title" id="screen-header-title">Main Menu</h1>
+        </div>
+        <div class="top-bar-right">
+          <span class="theme-chip" id="top-theme-chip" data-nav="themes" role="button" tabindex="0"
+            title="Change Theme">
+            <span class="theme-dot"></span>
+            <span id="top-theme-name">Midnight Gold</span>
+          </span>
+          <button class="icon-pill-btn mobile-only-btn" id="top-sound-btn" aria-label="Toggle Sound">🔊</button>
+          <button class="icon-pill-btn" data-nav="settings" aria-label="Settings" title="Settings">⚙️</button>
+        </div>
+      </header>
+
+      <!-- Screens Container -->
+      <main class="screens-container" id="screens-container">
+
+        <!-- 1. MAIN MENU SCREEN -->
+        <section class="screen active" id="screen-home" data-screen="home" aria-label="Main Menu">
+          <div class="home-layout">
+            <!-- Hero Banner -->
+            <div class="hero-card glass-panel">
+              <div class="hero-content">
+                <div class="hero-logo-row">
+                  <div class="hero-emblem" id="home-logo"></div>
+                  <div>
+                    <span class="pill-badge glow-cyan">5th Sem IWT • Strategic Edition</span>
+                    <h2 class="hero-title">Royal ChessMaster</h2>
+                  </div>
+                </div>
+                <p class="hero-welcome" id="home-welcome-msg">
+                  Welcome back, Strategist! Command the board, challenge Stockfish AI, and forge your winning streak.
+                </p>
+
+                <div class="hero-cta-group">
+                  <button class="btn-play-now" id="btn-hero-play" data-nav="play">
+                    <span class="btn-shine"></span>
+                    <span class="play-icon">▶</span>
+                    <span>PLAY NOW</span>
+                  </button>
+                  <button class="btn-secondary-hero" id="btn-hero-daily">
+                    <span>⚡</span>
+                    <span>Daily Challenge</span>
+                  </button>
+                </div>
+
+                <!-- Live Player Quick Stats Strip -->
+                <div class="home-stats-strip">
+                  <div class="mini-stat">
+                    <span class="mini-stat-val" id="home-stat-score">1200</span>
+                    <span class="mini-stat-lbl">Score</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-val" id="home-stat-wins">0</span>
+                    <span class="mini-stat-lbl">Wins</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-val" id="home-stat-streak">0 🔥</span>
+                    <span class="mini-stat-lbl">Streak</span>
+                  </div>
+                  <div class="mini-stat">
+                    <span class="mini-stat-val" id="home-stat-puzzles">0</span>
+                    <span class="mini-stat-lbl">Puzzles</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Animated Floating Showcase Chessboard Preview -->
+              <div class="hero-showcase" aria-hidden="true">
+                <div class="showcase-piece sp-king" id="hero-piece-king"></div>
+                <div class="showcase-piece sp-queen" id="hero-piece-queen"></div>
+                <div class="showcase-piece sp-knight" id="hero-piece-knight"></div>
+                <div class="showcase-glow-ring"></div>
+              </div>
+            </div>
+
+            <!-- Quick Navigation Action Grid -->
+            <div class="home-menu-grid">
+              <button class="menu-tile glass-panel accent-violet" id="tile-vs-ai">
+                <div class="tile-icon">🤖</div>
+                <div class="tile-body">
+                  <h3>Play vs Computer</h3>
+                  <p>Stockfish AI • Easy, Medium, Hard</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-cyan" id="tile-vs-friend">
+                <div class="tile-icon">👥</div>
+                <div class="tile-body">
+                  <h3>Play with Friend</h3>
+                  <p>Pass &amp; Play on same device</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-gold" data-nav="leaderboard">
+                <div class="tile-icon">🏆</div>
+                <div class="tile-body">
+                  <h3>Leaderboard</h3>
+                  <p>Local podium &amp; streaks</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-emerald" data-nav="learn">
+                <div class="tile-icon">🎓</div>
+                <div class="tile-body">
+                  <h3>How to Play</h3>
+                  <p>Interactive Chess School</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-coral" data-nav="themes">
+                <div class="tile-icon">🎨</div>
+                <div class="tile-body">
+                  <h3>Themes</h3>
+                  <p>8 Luxury Board Styles</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-lavender" data-nav="profile">
+                <div class="tile-icon">🎖️</div>
+                <div class="tile-body">
+                  <h3>Player Profile</h3>
+                  <p>Stats, badges &amp; history</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-cyan" id="tile-daily-card">
+                <div class="tile-icon">⚡</div>
+                <div class="tile-body">
+                  <h3>Daily Challenge</h3>
+                  <p id="home-daily-status">Today's tactic ready</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+
+              <button class="menu-tile glass-panel accent-violet" data-nav="settings">
+                <div class="tile-icon">⚙️</div>
+                <div class="tile-body">
+                  <h3>Settings</h3>
+                  <p>Audio, board &amp; preferences</p>
+                </div>
+                <span class="tile-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PLAY GAME HUB SCREEN -->
+        <section class="screen" id="screen-play" data-screen="play" aria-label="Play Game">
+          <div class="screen-intro">
+            <h2 class="section-heading">Choose Your Arena</h2>
+            <p class="section-subtitle">Jump straight into a rapid match, configure custom rules, or sharpen your
+              tactics with daily chess puzzles.</p>
+          </div>
+
+          <div class="play-hub-grid">
+            <div class="hub-card glass-panel featured-hub">
+              <div class="hub-badge">INSTANT MATCH</div>
+              <div class="hub-icon">⚡</div>
+              <h3>Quick Play vs AI</h3>
+              <p>10+0 Rapid match against Intermediate Stockfish AI as White.</p>
+              <button class="btn-primary full-width" id="btn-quick-play">Launch Quick Match</button>
+            </div>
+
+            <div class="hub-card glass-panel">
+              <div class="hub-badge cyan">CUSTOMIZE</div>
+              <div class="hub-icon">⚔️</div>
+              <h3>Game Mode Setup</h3>
+              <p>Choose Computer or Local 2-Player, side color, and time controls.</p>
+              <button class="btn-secondary full-width" data-nav="mode">Select Game Mode</button>
+            </div>
+
+            <div class="hub-card glass-panel">
+              <div class="hub-badge gold">DAILY TACTIC</div>
+              <div class="hub-icon">🧩</div>
+              <h3>Daily Chess Challenge</h3>
+              <p id="play-daily-desc">Solve today's curated tactical puzzle to boost your puzzle streak.</p>
+              <button class="btn-gold full-width" id="btn-play-daily">Play Daily Puzzle</button>
+            </div>
+          </div>
+
+          <div class="puzzle-bank-section glass-panel">
+            <div class="panel-header-row">
+              <div>
+                <h3>Tactical Chess Puzzles</h3>
+                <p class="muted-text">Real checkmate &amp; tactical positions verified by chess.js</p>
+              </div>
+              <span class="pill-badge" id="puzzle-progress-pill">0 / 8 Solved</span>
+            </div>
+            <div class="puzzle-grid" id="puzzle-list-grid"></div>
+          </div>
+        </section>
+
+        <!-- 3. GAME MODE SELECTION SCREEN -->
+        <section class="screen" id="screen-mode" data-screen="mode" aria-label="Game Mode Selection">
+          <div class="screen-intro">
+            <h2 class="section-heading">Select Game Mode</h2>
+            <p class="section-subtitle">Battle the Stockfish engine solo or challenge a friend head-to-head on this
+              device.</p>
+          </div>
+
+          <div class="mode-cards-grid">
+            <!-- Card A: Play vs Computer -->
+            <article class="mode-card glass-panel mode-ai-card">
+              <div class="mode-visual ai-visual">
+                <div class="mode-illustration" id="mode-ai-illus">🤖</div>
+                <span class="pill-badge glow-violet">Stockfish Engine</span>
+              </div>
+              <div class="mode-card-body">
+                <h3>Play vs Computer</h3>
+                <p>Test your strategy against the Stockfish chess engine with three distinct skill levels and live time
+                  controls.</p>
+
+                <div class="config-block">
+                  <label class="config-label">Difficulty</label>
+                  <div class="segmented-pills" id="mode-ai-difficulty">
+                    <button class="seg-pill" data-diff="easy">Easy</button>
+                    <button class="seg-pill active" data-diff="medium">Medium</button>
+                    <button class="seg-pill" data-diff="hard">Hard</button>
+                  </div>
+                </div>
+
+                <div class="config-block">
+                  <label class="config-label">Time Control</label>
+                  <div class="segmented-pills" id="mode-ai-time">
+                    <button class="seg-pill" data-time="180">3+0</button>
+                    <button class="seg-pill" data-time="300">5+0</button>
+                    <button class="seg-pill active" data-time="600">10+0</button>
+                    <button class="seg-pill" data-time="0">Untimed</button>
+                  </div>
+                </div>
+
+                <div class="config-block">
+                  <label class="config-label">Play As</label>
+                  <div class="segmented-pills" id="mode-ai-color">
+                    <button class="seg-pill active" data-color="w">♔ White</button>
+                    <button class="seg-pill" data-color="b">♚ Black</button>
+                    <button class="seg-pill" data-color="random">🎲 Random</button>
+                  </div>
+                </div>
+
+                <div class="mode-actions">
+                  <button class="btn-primary full-width" id="btn-start-ai-mode">Start vs Computer</button>
+                  <button class="btn-ghost full-width" data-nav="difficulty">Compare Difficulty Levels →</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card B: Play with Friend -->
+            <article class="mode-card glass-panel mode-friend-card">
+              <div class="mode-visual friend-visual">
+                <div class="mode-illustration">👥</div>
+                <span class="pill-badge glow-cyan">Local 2-Player</span>
+              </div>
+              <div class="mode-card-body">
+                <h3>Play with Friend</h3>
+                <p>Classic over-the-board duel on the same device with separate player timers, score tracking, and
+                  optional auto-flip.</p>
+
+                <div class="two-col-inputs">
+                  <div class="config-block">
+                    <label class="config-label" for="p1-name-input">White Player</label>
+                    <input type="text" id="p1-name-input" class="glass-input" maxlength="18" placeholder="Player 1" />
+                  </div>
+                  <div class="config-block">
+                    <label class="config-label" for="p2-name-input">Black Player</label>
+                    <input type="text" id="p2-name-input" class="glass-input" maxlength="18" placeholder="Player 2"
+                      value="Challenger" />
+                  </div>
+                </div>
+
+                <div class="config-block">
+                  <label class="config-label">Time Control</label>
+                  <div class="segmented-pills" id="mode-pvp-time">
+                    <button class="seg-pill" data-time="180">3+0</button>
+                    <button class="seg-pill" data-time="300">5+0</button>
+                    <button class="seg-pill active" data-time="600">10+0</button>
+                    <button class="seg-pill" data-time="0">Untimed</button>
+                  </div>
+                </div>
+
+                <div class="config-block toggle-inline">
+                  <span>Auto-Flip Board Each Turn</span>
+                  <label class="switch">
+                    <input type="checkbox" id="mode-autoflip-toggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="mode-actions">
+                  <button class="btn-cyan full-width" id="btn-start-pvp-mode">Start Local Match</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. DIFFICULTY SELECTION SCREEN -->
+        <section class="screen" id="screen-difficulty" data-screen="difficulty" aria-label="Difficulty Selection">
+          <div class="screen-intro">
+            <h2 class="section-heading">Select AI Difficulty</h2>
+            <p class="section-subtitle">Powered by the Stockfish UCI chess engine — each tier adjusts real search depth
+              and skill level.</p>
+          </div>
+
+          <div class="difficulty-grid">
+            <button class="diff-card glass-panel diff-easy" data-difficulty="easy">
+              <div class="diff-glow"></div>
+              <div class="diff-top">
+                <span class="diff-badge">BEGINNER</span>
+                <div class="diff-bars" aria-label="Difficulty 1 of 3">
+                  <span class="bar filled"></span><span class="bar"></span><span class="bar"></span>
+                </div>
+              </div>
+              <div class="diff-icon-wrap" id="diff-icon-easy">♟</div>
+              <h3>EASY</h3>
+              <p class="diff-desc">Relaxed opponent ideal for learning openings, spotting forks, and building
+                confidence.</p>
+              <ul class="diff-specs">
+                <li>Stockfish Skill Level 2</li>
+                <li>Search Depth: 2 ply</li>
+                <li>Est. Strength: ~900 ELO</li>
+              </ul>
+              <span class="diff-select-cta">Select Easy</span>
+            </button>
+
+            <button class="diff-card glass-panel diff-medium selected" data-difficulty="medium">
+              <div class="diff-glow"></div>
+              <div class="diff-top">
+                <span class="diff-badge">INTERMEDIATE</span>
+                <div class="diff-bars" aria-label="Difficulty 2 of 3">
+                  <span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span>
+                </div>
+              </div>
+              <div class="diff-icon-wrap" id="diff-icon-medium">♞</div>
+              <h3>MEDIUM</h3>
+              <p class="diff-desc">Balanced tactical AI that punishes blunders and plays solid positional chess.</p>
+              <ul class="diff-specs">
+                <li>Stockfish Skill Level 10</li>
+                <li>Search Depth: 6 ply</li>
+                <li>Est. Strength: ~1500 ELO</li>
+              </ul>
+              <span class="diff-select-cta">Select Medium</span>
+            </button>
+
+            <button class="diff-card glass-panel diff-hard" data-difficulty="hard">
+              <div class="diff-glow"></div>
+              <div class="diff-top">
+                <span class="diff-badge">ADVANCED</span>
+                <div class="diff-bars" aria-label="Difficulty 3 of 3">
+                  <span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span>
+                </div>
+              </div>
+              <div class="diff-icon-wrap" id="diff-icon-hard">♛</div>
+              <h3>HARD</h3>
+              <p class="diff-desc">Full-strength master calculation with deep lookahead and ruthless endgame precision.
+              </p>
+              <ul class="diff-specs">
+                <li>Stockfish Skill Level 20</li>
+                <li>Search Depth: 12 ply</li>
+                <li>Est. Strength: ~2200+ ELO</li>
+              </ul>
+              <span class="diff-select-cta">Select Hard</span>
+            </button>
+          </div>
+
+          <div class="difficulty-launch-bar glass-panel">
+            <div class="launch-bar-info">
+              <span class="muted-text">Selected Tier:</span>
+              <strong id="selected-diff-summary">MEDIUM — Intermediate (~1500 ELO)</strong>
+            </div>
+            <div class="launch-bar-controls">
+              <select id="diff-time-select" class="glass-select" aria-label="Time Control">
+                <option value="180">3+0 Blitz</option>
+                <option value="300">5+0 Blitz</option>
+                <option value="600" selected>10+0 Rapid</option>
+                <option value="900">15+0 Classical</option>
+                <option value="0">Untimed</option>
+              </select>
+              <button class="btn-primary" id="btn-launch-diff-match">Play Match Now ▶</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PREMIUM CHESS ARENA SCREEN -->
+        <section class="screen" id="screen-arena" data-screen="arena" aria-label="Chess Arena">
+          <div class="arena-layout">
+            <!-- Left / Center Board Column -->
+            <div class="arena-board-col">
+              <!-- Top Player HUD (Opponent / Black by default) -->
+              <div class="player-hud glass-panel" id="hud-top">
+                <div class="hud-left">
+                  <div class="avatar-badge" id="hud-top-avatar">🤖</div>
+                  <div class="hud-meta">
+                    <div class="hud-name-row">
+                      <span class="hud-name" id="hud-top-name">Stockfish AI</span>
+                      <span class="turn-dot" id="hud-top-turn"></span>
+                    </div>
+                    <div class="captured-row" id="hud-top-captured"></div>
+                  </div>
+                </div>
+                <div class="hud-right">
+                  <span class="material-badge hidden" id="hud-top-adv"></span>
+                  <div class="chess-timer" id="hud-top-timer">10:00</div>
+                </div>
+              </div>
+
+              <!-- Puzzle Banner (Shown only in Daily / Puzzle mode) -->
+              <div class="puzzle-arena-banner glass-panel hidden" id="puzzle-arena-banner">
+                <div class="puzzle-banner-info">
+                  <span class="pill-badge glow-gold" id="puzzle-banner-tag">DAILY CHALLENGE</span>
+                  <strong id="puzzle-banner-title">Mate in 1</strong>
+                  <span class="muted-text" id="puzzle-banner-prompt">White to move</span>
+                </div>
+                <div class="puzzle-banner-actions">
+                  <button class="btn-small" id="btn-puzzle-hint">💡 Hint</button>
+                  <button class="btn-small" id="btn-puzzle-reset">↺ Reset</button>
+                </div>
+              </div>
+
+              <!-- Square Interactive Chessboard -->
+              <div class="board-frame glass-panel" id="board-frame">
+                <div class="chessboard" id="chessboard" role="grid" aria-label="Interactive Chessboard"></div>
+
+                <!-- Pause Curtain Overlay -->
+                <div class="board-overlay hidden" id="arena-pause-overlay">
+                  <div class="overlay-card glass-panel">
+                    <span class="overlay-icon">⏸</span>
+                    <h3>Game Paused</h3>
+                    <p>Timers are frozen and the board is hidden.</p>
+                    <button class="btn-primary" id="btn-resume-game">Resume Match</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Player HUD (User / White by default) -->
+              <div class="player-hud glass-panel active-turn" id="hud-bottom">
+                <div class="hud-left">
+                  <div class="avatar-badge" id="hud-bottom-avatar">♚</div>
+                  <div class="hud-meta">
+                    <div class="hud-name-row">
+                      <span class="hud-name" id="hud-bottom-name">Grandmaster</span>
+                      <span class="turn-dot" id="hud-bottom-turn"></span>
+                    </div>
+                    <div class="captured-row" id="hud-bottom-captured"></div>
+                  </div>
+                </div>
+                <div class="hud-right">
+                  <span class="material-badge hidden" id="hud-bottom-adv"></span>
+                  <div class="chess-timer" id="hud-bottom-timer">10:00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side Information & Controls Panel -->
+            <aside class="arena-side-col">
+              <!-- Game Status & Engine Card -->
+              <div class="arena-status-card glass-panel">
+                <div class="status-header">
+                  <span class="status-pill" id="arena-status-pill">White's Turn</span>
+                  <span class="engine-badge" id="arena-engine-badge">Stockfish 10</span>
+                </div>
+                <p class="status-subtext" id="arena-status-subtext">Make your opening move.</p>
+              </div>
+
+              <!-- Primary Game Controls -->
+              <div class="arena-controls-card glass-panel">
+                <div class="controls-grid">
+                  <button class="ctrl-btn" id="btn-undo" title="Undo Move">
+                    <span>↩️</span><span>Undo</span>
+                  </button>
+                  <button class="ctrl-btn" id="btn-flip" title="Flip Board">
+                    <span>🔄</span><span>Flip</span>
+                  </button>
+                  <button class="ctrl-btn" id="btn-pause" title="Pause / Resume">
+                    <span id="pause-btn-icon">⏸️</span><span id="pause-btn-text">Pause</span>
+                  </button>
+                  <button class="ctrl-btn" id="btn-restart" title="Restart Match">
+                    <span>🔁</span><span>Restart</span>
+                  </button>
+                  <button class="ctrl-btn danger" id="btn-resign" title="Resign Match">
+                    <span>🏳️</span><span>Resign</span>
+                  </button>
+                  <button class="ctrl-btn" id="btn-arena-sound" title="Toggle Sound">
+                    <span id="arena-sound-icon">🔊</span><span>Sound</span>
+                  </button>
+                </div>
+
+                <div class="arena-theme-row">
+                  <label for="arena-theme-select">Board Theme</label>
+                  <select id="arena-theme-select" class="glass-select"></select>
+                </div>
+              </div>
+
+              <!-- Move History Panel -->
+              <div class="move-history-card glass-panel">
+                <div class="panel-header-row">
+                  <h3>Move History</h3>
+                  <span class="move-count-badge" id="arena-move-count">0 moves</span>
+                </div>
+                <div class="move-history-list" id="move-history-list">
+                  <div class="empty-moves">No moves played yet.</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 6. LEADERBOARD SCREEN -->
+        <section class="screen" id="screen-leaderboard" data-screen="leaderboard" aria-label="Leaderboard">
+          <div class="screen-intro row-intro">
+            <div>
+              <h2 class="section-heading">Hall of Champions</h2>
+              <p class="section-subtitle">Local Device Rankings — saved automatically in your browser's LocalStorage.
+              </p>
+            </div>
+            <span class="pill-badge glow-cyan">📱 Local Device Rankings</span>
+          </div>
+
+          <div class="leaderboard-filters">
+            <button class="filter-pill active" data-lb-filter="all">All Time</button>
+            <button class="filter-pill" data-lb-filter="recent">Recent Games</button>
+            <button class="filter-pill" data-lb-filter="ai">Vs Computer</button>
+            <button class="filter-pill" data-lb-filter="pvp">2-Player Local</button>
+          </div>
+
+          <!-- Top 3 Animated Podium -->
+          <div class="podium-grid" id="leaderboard-podium"></div>
+
+          <!-- Detailed Rankings List -->
+          <div class="leaderboard-list-card glass-panel">
+            <div class="panel-header-row">
+              <h3>Device Player Standings</h3>
+              <span class="muted-text" id="lb-count-label">1 Player</span>
+            </div>
+            <div class="ranking-list" id="leaderboard-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. HOW TO PLAY – INTERACTIVE CHESS SCHOOL -->
+        <section class="screen" id="screen-learn" data-screen="learn" aria-label="How to Play">
+          <div class="screen-intro">
+            <h2 class="section-heading">Interactive Chess School</h2>
+            <p class="section-subtitle">Click any rule or piece below, watch the animated move demonstration, and test
+              it yourself on the board.</p>
+          </div>
+
+          <div class="learn-layout">
+            <!-- Lesson Topic Selector -->
+            <div class="learn-topics glass-panel" id="learn-topics-list"></div>
+
+            <!-- Interactive Mini-Board + Guide -->
+            <div class="learn-stage glass-panel">
+              <div class="learn-stage-board-wrap">
+                <div class="learn-board" id="learn-board"></div>
+                <div class="learn-board-controls">
+                  <button class="btn-primary" id="btn-learn-demo">▶ Animate Move</button>
+                  <button class="btn-secondary" id="btn-learn-reset">↺ Reset Demo</button>
+                </div>
+              </div>
+              <div class="learn-stage-info">
+                <div class="learn-header">
+                  <span class="pill-badge glow-emerald" id="learn-category-badge">PIECE MOVEMENT</span>
+                  <h3 id="learn-lesson-title">The Pawn</h3>
+                </div>
+                <p class="learn-description" id="learn-lesson-desc"></p>
+                <div class="learn-tips-box" id="learn-lesson-tips"></div>
+                <div class="learn-feedback" id="learn-practice-feedback">
+                  Tap a highlighted piece on the board to try moving it!
+                </div>
+                <div class="learn-nav-btns">
+                  <button class="btn-ghost" id="btn-learn-prev">← Previous</button>
+                  <span class="muted-text" id="learn-step-counter">1 / 12</span>
+                  <button class="btn-primary" id="btn-learn-next">Next Lesson →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. THEME GALLERY SCREEN -->
+        <section class="screen" id="screen-themes" data-screen="themes" aria-label="Theme Gallery">
+          <div class="screen-intro">
+            <h2 class="section-heading">Theme Gallery</h2>
+            <p class="section-subtitle">Customize your chessboard squares, glow borders, highlights, and arena accents.
+              Saved automatically.</p>
+          </div>
+
+          <div class="themes-grid" id="themes-grid"></div>
+        </section>
+
+        <!-- 9. PLAYER PROFILE SCREEN -->
+        <section class="screen" id="screen-profile" data-screen="profile" aria-label="Player Profile">
+          <div class="profile-layout">
+            <!-- Profile Identity & Editor Card -->
+            <div class="profile-hero glass-panel">
+              <div class="profile-identity">
+                <div class="avatar-badge xlarge" id="profile-avatar-preview">♚</div>
+                <div class="profile-details">
+                  <span class="pill-badge glow-gold" id="profile-rank-title">Apprentice Tactician</span>
+                  <div class="profile-edit-row">
+                    <input type="text" id="profile-name-input" class="glass-input" maxlength="20"
+                      placeholder="Enter Player Name" />
+                    <button class="btn-primary" id="btn-save-profile">Save</button>
+                  </div>
+                  <div class="profile-switch-row">
+                    <label for="profile-switcher" class="muted-text">Active Local Profile:</label>
+                    <select id="profile-switcher" class="glass-select small-select"></select>
+                    <button class="btn-small" id="btn-new-profile">+ New Player</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="avatar-picker" id="profile-avatar-picker" aria-label="Choose Avatar"></div>
+            </div>
+
+            <!-- Career Statistics -->
+            <div class="profile-stats-grid">
+              <div class="stat-card glass-panel">
+                <span class="stat-label">Total Games</span>
+                <strong class="stat-value" id="prof-total-games">0</strong>
+              </div>
+              <div class="stat-card glass-panel">
+                <span class="stat-label">Wins / Win %</span>
+                <strong class="stat-value text-emerald" id="prof-wins">0 (0%)</strong>
+              </div>
+              <div class="stat-card glass-panel">
+                <span class="stat-label">Highest Score</span>
+                <strong class="stat-value text-gold" id="prof-high-score">1200</strong>
+              </div>
+              <div class="stat-card glass-panel">
+                <span class="stat-label">Current / Best Streak</span>
+                <strong class="stat-value text-cyan" id="prof-streak">0 / 0</strong>
+              </div>
+            </div>
+
+            <div class="profile-wld-bar glass-panel">
+              <div class="panel-header-row">
+                <h3>Win / Draw / Loss Distribution</h3>
+                <span class="muted-text" id="prof-wld-summary">0W • 0D • 0L</span>
+              </div>
+              <div class="wld-track">
+                <div class="wld-seg win" id="wld-win-bar" style="width: 34%"></div>
+                <div class="wld-seg draw" id="wld-draw-bar" style="width: 33%"></div>
+                <div class="wld-seg loss" id="wld-loss-bar" style="width: 33%"></div>
+              </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="profile-section glass-panel">
+              <div class="panel-header-row">
+                <h3>Achievement Badges</h3>
+                <span class="pill-badge" id="prof-ach-count">0 / 8 Unlocked</span>
+              </div>
+              <div class="achievements-grid" id="achievements-grid"></div>
+            </div>
+
+            <!-- Match History -->
+            <div class="profile-section glass-panel">
+              <div class="panel-header-row">
+                <h3>Recent Match History</h3>
+                <span class="muted-text">Last 20 matches</span>
+              </div>
+              <div class="match-history-list" id="match-history-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. SETTINGS SCREEN -->
+        <section class="screen" id="screen-settings" data-screen="settings" aria-label="Settings">
+          <div class="screen-intro">
+            <h2 class="section-heading">Settings &amp; Preferences</h2>
+            <p class="section-subtitle">Fine-tune audio, visual animations, gameplay assists, and local storage data.
+            </p>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-card glass-panel">
+              <h3>🔊 Audio &amp; Ambience</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>Sound Effects</strong>
+                  <p>Tactile move, capture, check, and victory tones</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-sound" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Ambient Background Music</strong>
+                  <p>Soft procedural synth pad while playing</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-music" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card glass-panel">
+              <h3>♟️ Board &amp; Gameplay</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>Show Legal Move Dots</strong>
+                  <p>Highlight valid destination &amp; capture squares</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-legal-hints" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Board Coordinates (a–h, 1–8)</strong>
+                  <p>Display algebraic rank and file labels</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-coords" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Piece Movement Animations</strong>
+                  <p>Smooth glide &amp; capture transitions</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-animations" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Auto-Flip in 2-Player Mode</strong>
+                  <p>Rotate board perspective after each turn</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-autoflip" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card glass-panel">
+              <h3>🛡️ Data &amp; Storage</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>Selected Theme</strong>
+                  <p id="set-current-theme-label">Midnight Gold</p>
+                </div>
+                <button class="btn-small" data-nav="themes">Change</button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Reset Local Statistics &amp; History</strong>
+                  <p>Clears saved profiles, leaderboard, and match logs</p>
+                </div>
+                <button class="btn-danger-small" id="btn-reset-storage">Reset Data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. GAME RESULTS SCREEN -->
+        <section class="screen" id="screen-results" data-screen="results" aria-label="Game Results">
+          <div class="results-container glass-panel">
+            <div class="results-trophy" id="results-trophy">👑</div>
+            <span class="pill-badge glow-gold" id="results-badge">MATCH COMPLETE</span>
+            <h2 class="results-title" id="results-title">Victory!</h2>
+            <p class="results-subtitle" id="results-subtitle">Checkmate on the board.</p>
+
+            <div class="results-stats-grid">
+              <div class="res-stat">
+                <span class="muted-text">Winner</span>
+                <strong id="res-winner">White</strong>
+              </div>
+              <div class="res-stat">
+                <span class="muted-text">Score Change</span>
+                <strong id="res-score-delta">+25 pts</strong>
+              </div>
+              <div class="res-stat">
+                <span class="muted-text">Total Moves</span>
+                <strong id="res-moves">24</strong>
+              </div>
+              <div class="res-stat">
+                <span class="muted-text">Mode</span>
+                <strong id="res-mode">Vs Computer</strong>
+              </div>
+            </div>
+
+            <div class="results-unlocked hidden" id="results-unlocked-box">
+              <h4>🎖️ Achievement Unlocked!</h4>
+              <div id="results-unlocked-list"></div>
+            </div>
+
+            <div class="results-actions">
+              <button class="btn-primary" id="btn-res-rematch">🔁 Rematch</button>
+              <button class="btn-secondary" id="btn-res-review">♟️ View Board</button>
+              <button class="btn-ghost" data-nav="leaderboard">🏆 Leaderboard</button>
+              <button class="btn-ghost" data-nav="home">🏠 Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Portrait Bottom Navigation Bar (hidden inside Arena) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button class="mb-nav-btn active" data-nav="home">
+        <span>♔</span><small>Home</small>
+      </button>
+      <button class="mb-nav-btn" data-nav="play">
+        <span>⚔️</span><small>Play</small>
+      </button>
+      <button class="mb-nav-btn" data-nav="themes">
+        <span>🎨</span><small>Themes</small>
+      </button>
+      <button class="mb-nav-btn" data-nav="leaderboard">
+        <span>🏆</span><small>Ranks</small>
+      </button>
+      <button class="mb-nav-btn" data-nav="profile">
+        <span>👤</span><small>Profile</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Pawn Promotion Modal -->
+  <div class="modal-backdrop hidden" id="promotion-modal" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <div class="modal-card glass-panel">
+      <h3 id="promo-title">Choose Promotion Piece</h3>
+      <p class="muted-text">Your pawn has reached the final rank!</p>
+      <div class="promotion-choices" id="promotion-choices"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal (Resign / Restart / Reset Data) -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card glass-panel">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <p class="muted-text" id="confirm-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="confirm-cancel-btn">Cancel</button>
+        <button class="btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Local Player Modal -->
+  <div class="modal-backdrop hidden" id="new-player-modal" role="dialog" aria-modal="true"
+    aria-labelledby="new-player-title">
+    <div class="modal-card glass-panel">
+      <h3 id="new-player-title">Create Local Profile</h3>
+      <p class="muted-text">Add another local player to track their own stats and compete on this device's leaderboard.
+      </p>
+      <input type="text" id="new-player-name-input" class="glass-input" maxlength="18"
+        placeholder="Enter player name" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="new-player-cancel">Cancel</button>
+        <button class="btn-primary" id="new-player-create">Create Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Vendor & Application Scripts -->
+  <script defer src="vendor/chess.js"></script>
+  <script defer src="js/pieces.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/themes.js"></script>
+  <script defer src="js/ai-engine.js"></script>
+  <script defer src="js/puzzles.js"></script>
+  <script defer src="js/learn.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+
+</html>
