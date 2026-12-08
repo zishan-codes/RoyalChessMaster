@@ -180,7 +180,7 @@ Royal Chess Master/
 ### 1. Clone the Repository
 
 ```bash
-git clone <https://zishan-codes.github.io/RoyalChessMaster/>
+git clone https://github.com/zishan-codes/RoyalChessMaster.git
 ```
 
 ### 2. Open the Project Directory
